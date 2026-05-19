@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مسبحة رمضان</title>
+
+<style>
+    body {
+        font-family: Tahoma, Arial;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+    }
+
+    h1 {
+        margin: 30px 0;
+    }
+
+    .container {
+        width: 95%;
+        margin: auto;
+    }
+
+    .tasbeeh-box {
+        display: inline-block;
+        margin: 15px;
+    }
+
+    .zekr {
+        margin-bottom: 10px;
+        font-weight: bold;
+        font-size: 15px;
+    }
+
+    .circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #1e8449;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 0 15px rgba(0,255,150,0.5);
+        user-select: none;
+        margin: auto;
+    }
+
+    .circle:active {
+        background-color: #27ae60;
+        transform: scale(1.1);
+        box-shadow: 0 0 25px rgba(0,255,150,0.9);
+    }
+
+    .done {
+        background-color: #f1c40f !important;
+        box-shadow: 0 0 25px gold;
+        color: black;
+    }
+
+    .reset {
+        margin-top: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        color: #c8f7dc;
+        transition: 0.2s;
+    }
+
+    .reset:hover {
+        color: #ffffff;
+        transform: rotate(90deg);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>مسبحة رمضان 🌙</h1>
+
+<div class="container">
+
+<!-- ذكر 1 -->
+<div class="tasbeeh-box">
+    <div class="zekr">سبحان الله</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 2 -->
+<div class="tasbeeh-box">
+    <div class="zekr">الحمد لله</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 3 -->
+<div class="tasbeeh-box">
+    <div class="zekr">لا إله إلا الله</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 4 -->
+<div class="tasbeeh-box">
+    <div class="zekr">الله أكبر</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 5 -->
+<div class="tasbeeh-box">
+    <div class="zekr">استغفر الله</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 6 -->
+<div class="tasbeeh-box">
+    <div class="zekr">سبحان الله وبحمده</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 7 -->
+<div class="tasbeeh-box">
+    <div class="zekr">سبحان الله العظيم</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 8 -->
+<div class="tasbeeh-box">
+    <div class="zekr">اللهم صلِّ على محمد</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 9 -->
+<div class="tasbeeh-box">
+    <div class="zekr">اللهم اغفر لي</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+<!-- ذكر 10 -->
+<div class="tasbeeh-box">
+    <div class="zekr">اللهم اعتق رقابنا من النار</div>
+    <div class="circle" onclick="inc(this)">0</div>
+    <div class="reset" onclick="resetCounter(this)">↺</div>
+</div>
+
+</div>
+
+<script>
+function inc(element) {
+    let count = Number(element.innerText);
+
+    if (count < 100) {
+        count++;
+        element.innerText = count;
+
+        if (count === 100) {
+            element.classList.add("done");
+        }
+    }
+}
+
+function resetCounter(resetIcon) {
+    let circle = resetIcon.previousElementSibling;
+    circle.innerText = 0;
+    circle.classList.remove("done");
+}
+</script>
+
+</body>
+</html>
